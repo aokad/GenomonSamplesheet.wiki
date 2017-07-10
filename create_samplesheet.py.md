@@ -1,78 +1,26 @@
-**inputs** : 入力ファイル。複数ある場合は","区切り
+サンプルシートを作成します。
 
-> 入力ファイルには3つのタイプがあります。
-> 
-> １）メタデータ
-> 
-> サンプルのパス、およびtumorとnormalのペアを記載したものです。
-> tumorとnormalのペア[metadata]セクションに記載します。
-> 
-> exampleファイルではtemplate_case_new.txtとtemplate_case_control.txtがメタデータに該当します。
-> 
-> ```
-> [bam_tofastq]
-> sampleT1	/path/to/sampleT1.bam
-> sampleT2	/path/to/sampleT2.bam
-> sampleN1	/path/to/sampleN1.bam
-> sampleN2	/path/to/sampleN2.bam
-> 
-> [fastq]
-> sampleT6	/path/to/sampleT6.r1.fastq	/path/to/sampleT6.r2.fastq
-> sampleT7	/path/to/sampleT7.r1.fastq	/path/to/sampleT7.r2.fastq
-> sampleN6	/path/to/sampleN6.r1.fastq	/path/to/sampleN6.r2.fastq
-> sampleN7	/path/to/sampleN7.r1.fastq	/path/to/sampleN7.r2.fastq
-> 
-> [metadata]
->  # sample	paired		person	
-> sampleT1	sampleN1	sample1	
-> sampleT2	sampleN2	sample2	
-> sampleT6	sampleN6	sample6
-> sampleT7	sampleN7	sample7
-> ```
-> 
-> ２）過去データ
-> 
-> 前回、GenomonPipelineを実行したときのサンプルシートです。
-> 
-> exampleファイルではtemplate_case_prev.txtが過去データに該当します。
-> 
-> ```
-> [bam_import]
-> oldT1.1	/path/to/oldT1.bam
-> oldT1.2	/path/to/oldT1.2.bam
-> oldT1.3	/path/to/oldT1.3.bam
-> oldT2	/path/to/oldT2.bam
-> 
-> [mutation_call]
->  # tumor	paired	list
-> oldT1.1	oldN1.1	li1
-> oldT2	oldN2	li2
-> ```
+## パラメータ解説
 
-**type** : "dna" もしくは "rna" を文字列で与えます。
+入力パラメータはHOME記載の通り
 
-**output_file** : 今回作成したいサンプルシートのパスです。
+## 使い方
 
-**options** : 作成オプション
-
-> 詳細は wiki [https://github.com/aokad/GenomonToolkit/wiki](https://github.com/aokad/GenomonToolkit/wiki) 参照
-> 
-> 主要オプションは以下で、デフォルトはFalse
-> 
-> ```
-> -a, --analysis_normal ノーマルサンプル,None,Noneを作成する
-> -e, --enable_nopair   ペアなしを許容する
-> -g, --genomon_adapt   genomonのペア（既存のサンプルシート）とmetadataのペアが異なるとき、
->                       Genomonを優先する
-> -u, --unpair_is_normal unpairサンプルはノーマルサンプルとみなす(normalとして使用されてい
->                        ればこのフラグに関係なくノーマルとみなす)
-> 
-> -b path_to_genomon_home, --bam_import path_to_genomon_home 
->                       [fastq],[bam_tofastq] を [bam_import] に変換する。
->                       サンプルシートを再作成しない場合は --bam_import_only オプションを
->                       使用する
-> -bonly path_to_genomon_home, --bam_import_only path_to_genomon_home
->                       [fastq],[bam_tofastq] を [bam_import] に変換する。
->                       このオプション使用時は入力ファイルは1つ限定で、サンプルシートを再作
->                       成しない
-> ```
+```
+import sys
+sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/GenomonSamplesheet')
+import GenomonSamplesheet.create_samplesheet
+options = {
+    "enable_nopair": True,
+    "analysis_normal": True,
+    "large_controlpanel": False,
+    "genomon_adapt": False,
+    "debug": False,
+}
+inputs = [
+    "./example/template_case_controltxt",
+    "./example/template_case_new.txt",
+    "./example/template_case_prev.txt"
+]
+create_samplesheet.create_samplesheet(inputs, "dna", "./output.csv", options)
+```
