@@ -69,8 +69,7 @@ tumor_controlpanelはtumorと作成したリストの対応
 ```
 import sys
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/GenomonSamplesheet')
-import GenomonSamplesheet.create_controlpanel
-create_controlpanel.create_controlpanel("./samplesheet.csv", "./output.csv", "/path/to/genomon")
+import create_controlpanel
 
 samples = [
     {"sample": tumor1, "person": sample01},
@@ -103,7 +102,7 @@ controls = [
     {"sample": normal21, "person": control21},
 ]
 
-created = create_controlpanel(input_samples, input_controls)
+created = create_controlpanel.create_controlpanel(input_samples, input_controls)
 
 print created
 {
