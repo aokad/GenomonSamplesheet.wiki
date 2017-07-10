@@ -88,10 +88,8 @@ python generator.py {inputs} {type} {output_file} {option}
 **output_file** : 今回作成したいサンプルシートのパスです。
 
 **options** : 作成オプション
-
-> 詳細は wiki [https://github.com/aokad/GenomonSamplesheet/wiki](https://github.com/aokad/GenomonSamplesheet/wiki) 参照
 > 
-> 主要オプションは以下で、デフォルトはFalse
+> オプションは以下で、デフォルトはFalse
 > 
 > ```
 > -a, --analysis_normal ノーマルサンプル,None,Noneを作成する
@@ -109,4 +107,7 @@ python generator.py {inputs} {type} {output_file} {option}
 >                       [fastq],[bam_tofastq] を [bam_import] に変換する。
 >                       このオプション使用時は入力ファイルは1つ限定で、サンプルシートを再作
 >                       成しない
-> ```
+> -l, --large_controlpanel 大きな一つのコントロールパネルを作成する
+> -s number_of_controlpanel, --set_controlpanel_length number_of_controlpanel
+                        コントロールパネルの長さを指定する(default 20)
+```
