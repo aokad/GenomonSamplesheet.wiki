@@ -5,6 +5,6 @@
 ```
 import sys
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + '/GenomonSamplesheet')
-import GenomonSamplesheet.bamtoimport
-bamtoimport("./samplesheet.csv", "./output.csv", "/path/to/genomon")
+import bamtoimport
+bamtoimport.bamtoimport("./samplesheet.csv", "./output.csv", "/path/to/genomon")
 ```
