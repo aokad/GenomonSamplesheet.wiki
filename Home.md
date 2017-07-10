@@ -110,4 +110,4 @@ python generator.py {inputs} {type} {output_file} {option}
 > -l, --large_controlpanel 大きな一つのコントロールパネルを作成する
 > -s number_of_controlpanel, --set_controlpanel_length number_of_controlpanel
 >                       コントロールパネルの長さを指定する(default 20)
-```
+> ```
